@@ -6,7 +6,7 @@ on:
      [main]
 
 env: 
- IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/my-app  
+ IMAGE_NAME: ${{ secrets.DOCKER_USERNAME }}/my-app  
  CONTAINER_NAME: my-app                                  
  APP_PORT: 3000                                          
  HOST_PORT: 80                                           
