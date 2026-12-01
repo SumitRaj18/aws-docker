@@ -6,7 +6,7 @@ configDotenv();
 const app = express()
 const PORT = process.env.PORT
 app.get('/',(req,res)=>{
-res.json({'status':'ok'})
+res.json({'status':'ball ka beta'})
 })
 app.get('/health',(req,res)=>{
     res.send('ok')
