@@ -49,9 +49,9 @@ jobs:
           key: ${{ secrets.EC2_KEY }}
           script: |
             set -e
-            docker pull ${{ env.docker_image }}:latest
-            docker stop ${{ env.Container_name }} || true
-            docker rm ${{ env.Container_name }} || true
+            docker pull ${{ env.IMAGE_NAME }}:latest
+            docker stop ${{ env.CONTAINER_NAME }} || true
+            docker rm ${{ env.CONTAINER_NAME }} || true
             docker run -d \
               --name ${{ env.CONTAINER_NAME }} \
               --restart unless-stopped \
