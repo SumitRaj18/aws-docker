@@ -1,16 +1,16 @@
-apiversion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 
 metadata:
  name: my-app
 
-specs:
+spec:
   replicas: 2
   selector:
-   matchlabels: {app: my-app}
+   matchLabels: {app: my-app}
   template:
    metadata:
-    label: {app: my-app}
+    labels: {app: my-app}
     spec:
      containers:
       - name: my-app
@@ -21,7 +21,7 @@ specs:
          - containerPort: 5000
 
 ---
-apiversion: v1
+apiVersion: v1
 kind: Service
 metadata:
   name: my-app
