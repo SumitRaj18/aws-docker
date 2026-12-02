@@ -42,7 +42,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Deploy app on EC2
+      - name: Checkout respository
+        uses: actions/checkout@v4
+
+      - name: Copy manifest to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_Username }}
+          key: ${{ secrets.EC2_KEY }}
+          source: k8s/my-app.yaml
+          target: /home/ec2-user
+
+      - name: Deploy app on k3s
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
@@ -50,15 +62,8 @@ jobs:
           key: ${{ secrets.EC2_KEY }}
           script: |
             set -e
-            docker pull ${{ env.IMAGE_NAME }}:latest
-            docker stop ${{ env.CONTAINER_NAME }} || true
-            docker rm ${{ env.CONTAINER_NAME }} || true
-            docker run -d \
-              --name ${{ env.CONTAINER_NAME }} \
-              --restart unless-stopped \
-              -p ${{ env.HOST_PORT }}:${{ env.APP_PORT }} \
-              ${{ env.IMAGE_NAME }}:latest
-            docker image prune -f
-
+            sudo k3s kubectl apply -f /home/ec2-user/k8s/my-app.yaml
+            sudo k3s kubectl set image deployment/${{ env.CONTAINER_NAME }} ${{ env.CONTAINER_NAME }}=${{ env.IMAGE_NAME }}:${{ github.sha }}
+            sudo k3s kubectl rollout status deployment/${{ env.CONTAINER_NAME }} --timeout=120s
 
 

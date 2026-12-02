@@ -1,0 +1,35 @@
+apiversion: app/v1
+kind: Deployment
+
+metadata:
+ name: my-app
+
+specs:
+  replicas: 2
+  selector:
+   matchlabels: {app: my-app}
+  template:
+   metadata:
+    label: {app: my-app}
+    spec:
+     containers:
+      - name: my-app
+        image: sumit1903/my-app
+        env:
+         {name: PORT, value: '5000' }
+        ports:
+         - containerPort: 5000
+
+---
+apiversion: v1
+kind: Service
+metadata:
+ - name: my-app
+
+spec:
+ type: Nodeport
+ selector: {app: my-app}
+ ports:
+  - port: 5000
+    targetPort: 5000
+    nodePort: 30080         
