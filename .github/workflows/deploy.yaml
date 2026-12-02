@@ -51,7 +51,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_Username }}
           key: ${{ secrets.EC2_KEY }}
-          source: k8s/my-app.yaml
+          source: k8s/apps.yaml
           target: /home/ec2-user
 
       - name: Deploy app on k3s
