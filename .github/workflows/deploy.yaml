@@ -62,8 +62,8 @@ jobs:
           key: ${{ secrets.EC2_KEY }}
           script: |
             set -e
+            sed -i "s|image: .*my-app.*|image: ${{ env.IMAGE_NAME }}:${{ github.sha }}|" /home/ec2-user/k8s/apps.yaml
             sudo k3s kubectl apply -f /home/ec2-user/k8s/apps.yaml
             sudo k3s kubectl set image deployment/${{ env.CONTAINER_NAME }} ${{ env.CONTAINER_NAME }}=${{ env.IMAGE_NAME }}:${{ github.sha }}
-            sudo k3s kubectl rollout status deployment/${{ env.CONTAINER_NAME }} --timeout=120s
-
+            sudo k3s kubectl rollout status deployment/${{ env.CONTAINER_NAME }} --timeout=300s
 
